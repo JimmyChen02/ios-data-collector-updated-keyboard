@@ -1,6 +1,7 @@
 import Foundation
 import SwiftData
 import Observation
+import CoreGraphics
 
 // MARK: - TapInfo
 

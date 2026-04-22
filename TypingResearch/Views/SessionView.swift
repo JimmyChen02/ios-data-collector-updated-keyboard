@@ -37,6 +37,7 @@ struct SummaryView: View {
     @State private var shareItem: ShareItem? = nil
     @State private var showResetConfirm: Bool = false
     @State private var isGeneratingKeyboardView: Bool = false
+    @State private var isGeneratingGaussianView: Bool = false
     @State private var plotLayout: TapDotPlotView.LayoutMode = .alpha
 
     var body: some View {
@@ -154,6 +155,21 @@ struct SummaryView: View {
                 .foregroundColor(.white).cornerRadius(10)
             }
             .disabled(isGeneratingKeyboardView)
+
+            Button(action: exportGaussianKeyboardPDF) {
+                HStack {
+                    if isGeneratingGaussianView {
+                        ProgressView().tint(.white).padding(.trailing, 4)
+                    } else {
+                        Image(systemName: "scope")
+                    }
+                    Text(isGeneratingGaussianView ? "Fitting\u{2026}" : "Export Gaussian Boundary PDF")
+                }
+                .frame(maxWidth: .infinity).padding()
+                .background(Color.teal)
+                .foregroundColor(.white).cornerRadius(10)
+            }
+            .disabled(isGeneratingGaussianView)
         }
         .sheet(item: $shareItem) { item in
             ShareSheet(activityItems: [item.url])
@@ -174,6 +190,23 @@ struct SummaryView: View {
             )
             await MainActor.run {
                 isGeneratingKeyboardView = false
+                if let url { shareItem = ShareItem(url: url) }
+            }
+        }
+    }
+
+    private func exportGaussianKeyboardPDF() {
+        guard let session = sessionManager.currentSession else { return }
+        isGeneratingGaussianView = true
+        Task.detached(priority: .userInitiated) {
+            let exporter = GaussianKeyboardExporter()
+            let url = await exporter.exportPDF(
+                events: sessionManager.allEvents,
+                session: session,
+                participant: sessionManager.participant
+            )
+            await MainActor.run {
+                isGeneratingGaussianView = false
                 if let url { shareItem = ShareItem(url: url) }
             }
         }

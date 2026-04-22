@@ -20,6 +20,8 @@
 		AA000000000000000000008 /* DataExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000008 /* DataExporter.swift */; };
 		AA000000000000000000009 /* Utilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000009 /* Utilities.swift */; };
 		JJ000000000000000000010 /* CustomKeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = JJ000000000000000000011 /* CustomKeyboardView.swift */; };
+		LL000000000000000000001 /* GaussianKeyModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = KK000000000000000000001 /* GaussianKeyModel.swift */; };
+		LL000000000000000000002 /* GaussianKeyboardExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = KK000000000000000000002 /* GaussianKeyboardExporter.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -38,6 +40,8 @@
 		BB000000000000000000009 /* Utilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utilities.swift; sourceTree = "<group>"; };
 		BB000000000000000000099 /* TypingResearch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TypingResearch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		JJ000000000000000000011 /* CustomKeyboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomKeyboardView.swift; sourceTree = "<group>"; };
+		KK000000000000000000001 /* GaussianKeyModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GaussianKeyModel.swift; sourceTree = "<group>"; };
+		KK000000000000000000002 /* GaussianKeyboardExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GaussianKeyboardExporter.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -114,6 +118,7 @@
 			isa = PBXGroup;
 			children = (
 				BB000000000000000000008 /* DataExporter.swift */,
+				KK000000000000000000001 /* GaussianKeyModel.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -123,6 +128,7 @@
 			children = (
 				87AA80492F6C999900764884 /* BackendClient.swift */,
 				87AA804A2F6C999900764884 /* KeyReportExporter.swift */,
+				KK000000000000000000002 /* GaussianKeyboardExporter.swift */,
 				BB000000000000000000009 /* Utilities.swift */,
 			);
 			path = Utilities;
@@ -209,6 +215,8 @@
 				AA000000000000000000008 /* DataExporter.swift in Sources */,
 				AA000000000000000000009 /* Utilities.swift in Sources */,
 				JJ000000000000000000010 /* CustomKeyboardView.swift in Sources */,
+				LL000000000000000000001 /* GaussianKeyModel.swift in Sources */,
+				LL000000000000000000002 /* GaussianKeyboardExporter.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
